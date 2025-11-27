@@ -1,0 +1,55 @@
+# Currency & Safety Patch Report
+
+## Date: 2025-11-24
+
+### Summary
+All Indian Rupee (₹, INR, rupee) references have been replaced with Pakistani Rupee (₨, PKR) across the codebase. Error logging in the backend is now robust and compatible with Node.js v25. Dashboard analytics type errors are fixed.
+
+---
+
+## Changed Files & Lines
+
+### Frontend
+- `client/src/pages/Profile.tsx`: ₹ → ₨ for campaign raised/goal amounts
+- `client/src/pages/Home.tsx`: ₹ → ₨ in stats and campaign update text
+- `client/src/pages/Fundraising.tsx`: ₹ → ₨ in stats
+- `client/src/pages/Dashboard.tsx`: ₹ → ₨ for funds raised; analytics type errors fixed
+- `client/src/pages/AdminDashboard.tsx`: ₹ → ₨ for campaign goal/raised amounts
+- `client/src/components/FundraisingCard.tsx`: ₹ → ₨ for raised/goal amounts
+- `client/src/components/CreateCampaignForm.tsx`: ₹ → ₨ for input label
+
+### Backend
+- `server/routes.ts`: Error logging patched for Node.js v25 compatibility (safe error handling)
+- `server/seed.ts`: ₹ → ₨ in sample campaign description
+
+---
+
+## How to Re-Run Locally
+
+1. **Install dependencies:**
+   ```powershell
+   npm install
+   ```
+2. **Start the backend server:**
+   ```powershell
+   npm run dev
+   ```
+3. **Start the frontend (if separate):**
+   ```powershell
+   cd client
+   npm install
+   npm run dev
+   ```
+
+---
+
+## Notes
+- All currency labels now use Pakistani Rupee (₨/PKR).
+- Backend error logging is safe for Node.js v25+.
+- Dashboard analytics are type-safe and error-free.
+- No Indian currency references remain in code or seed data.
+
+---
+
+## For future reference
+If you ever need to re-apply these changes, search for `₹`, `INR`, `rupee`, `Rupee`, and `Indian` in the codebase and replace with `₨` and `PKR`. Also ensure backend error logging uses `error.message` and `error.stack` for compatibility with latest Node.js.
